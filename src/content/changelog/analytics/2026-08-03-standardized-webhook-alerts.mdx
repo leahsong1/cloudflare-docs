@@ -1,0 +1,25 @@
+---
+title: Standardized webhook alert templates for top destinations
+description: Webhook alert notifications now follow a consistent template with clickable dashboard links across top destination platforms.
+date: 2026-08-03
+---
+
+Webhook alert notifications delivered to Slack, Discord, Google Chat, OpsGenie, and generic endpoints now use a standardized template format with platform-native rendering. All alert types follow the same structure:
+
+- **Title** — the notification policy name you define when configuring an alert
+- **Description** — alert-specific context provided by the producing team
+- **Details** — account name, alert type, and a clickable "View Dashboard" link (when available)
+
+### What changed
+
+Previously, each producer team independently defined its own message template as plain text, leading to inconsistent formatting across alert types and broken or unclickable links on Google Chat and Discord. Dashboard URLs were embedded as raw text rather than rendered as actionable buttons.
+
+Now, the webhook formatting layer handles dashboard links directly from the alert payload and renders them as native buttons (Slack Block Kit, Google Chat Card v2) or clickable hyperlinks (Discord, OpsGenie, generic endpoints). Redundant information, such as duplicate account names and inline dashboard URLs, has been removed from individual templates to keep messages concise. Producer teams can still customize alert descriptions, which are now more concise and specific to each alert type. 
+
+### Notes
+
+- Alert types that do not include a `dashboard_link` in their payload will continue to render without a dashboard button.
+- Alert types that do not include an account name in their payload display account tag instead.
+- These changes apply only to webhook destinations (Slack, Discord, Google Chat, OpsGenie, generic endpoints). PagerDuty alert formatting is not affected.
+
+For details on the webhook alert payload structure, refer to the [webhook payload schema documentation](/notifications/reference/webhook-payload-schema/).
